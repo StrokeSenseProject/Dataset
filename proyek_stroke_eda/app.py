@@ -2,19 +2,38 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 
 # Konfigurasi Halaman Streamlit
-st.set_page_config(page_title="Stroke Prediction EDA", layout="wide", page_icon="🧠")
+st.set_page_config(
+    page_title="Stroke Prediction EDA",
+    layout="wide",
+    page_icon="🧠"
+)
 
-# 1. Fungsi untuk Memuat Data (Di-cache agar aplikasi berjalan cepat)
+# LOAD DATA
 @st.cache_data
 def load_data():
-    # Spasi di sini sudah dibersihkan menjadi spasi standar
-    df = pd.read_csv('data/df_raw.csv') 
-    df_analysis = pd.read_csv('data/df_analysis.csv') 
-    df_feateng = pd.read_csv('data/df_feateng.csv') 
+
+    # Lokasi folder tempat app.py berada
+    BASE_DIR = Path(__file__).resolve().parent
+
+    # Folder data
+    DATA_DIR = BASE_DIR / "data"
+
+    # Debug (hapus setelah berhasil)
+    st.write("Current Working Directory:", Path.cwd())
+    st.write("App Directory:", BASE_DIR)
+    st.write("Data Directory Exists:", DATA_DIR.exists())
+
+    df = pd.read_csv(DATA_DIR / "df_raw.csv")
+    df_analysis = pd.read_csv(DATA_DIR / "df_analysis.csv")
+    df_feateng = pd.read_csv(DATA_DIR / "df_feateng.csv")
+
     return df, df_analysis, df_feateng
 
+
+# Load Data
 df, df_analysis, df_feateng = load_data()
 
 # 2. Judul Dashboard & Sidebar Interaktif
