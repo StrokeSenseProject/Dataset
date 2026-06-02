@@ -21,11 +21,6 @@ def load_data():
     # Folder data
     DATA_DIR = BASE_DIR / "data"
 
-    # Debug (hapus setelah berhasil)
-    st.write("Current Working Directory:", Path.cwd())
-    st.write("App Directory:", BASE_DIR)
-    st.write("Data Directory Exists:", DATA_DIR.exists())
-
     df = pd.read_csv(DATA_DIR / "df_raw.csv")
     df_analysis = pd.read_csv(DATA_DIR / "df_analysis.csv")
     df_feateng = pd.read_csv(DATA_DIR / "df_feateng.csv")
